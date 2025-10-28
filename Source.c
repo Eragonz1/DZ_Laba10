@@ -13,12 +13,18 @@ float area_triangle(float a, float b, float c)
 
 int compare_round(int a, int b)
 {
+	int rastiza;
 
 	if (a > b) {
-		return a;
-	}	
+		rastiza = a - b;
+		return rastiza;
+	}
+	else if (a < b) {
+		rastiza = b - a;
+		return rastiza;
+	}
 	else {
-		return b;
+		return 0;
 	}
 
 }
@@ -42,11 +48,10 @@ void main()
 	char simbol;
 	float a, b, c;
 
-	printf("Напишите номер пункта меню:\n");
+	menu: printf("Напишите номер пункта меню:\n");
 	printf("- 1 - рассчитать площадь\n");
 	printf("- 2 - сравнить фигуры по высоте\n");
 	printf("- 3 - нарисовать фигуру\n");
-	printf("- 4 - выход\n");
 
 	scanf("%d", &menu);
 
@@ -60,27 +65,24 @@ void main()
 		scanf("%f", &c);
 
 		printf("Площадь треугольника = %f\n\n", area_triangle(a, b, c));
-		main();
+		goto menu;
 
 	case(2):
 		printf("Введите высоту a: ");
 		scanf("%d", &vis_a);
 		printf("Введите высоту b: ");
 		scanf("%d", &vis_b);
-		printf("Больше высота %d\n\n", compare_round(vis_a, vis_b));
-		main();
+		printf("Разница %d\n\n", compare_round(vis_a, vis_b));
+		goto menu;
 
 	case(3):
 		printf("Введите символ закрашивания: ");
 		scanf(" %c", &simbol);
 		draw_round(simbol);
-		main();
-
-	case(4):
-		break;
+		goto menu;
 
 	default: 
-		main();
+		break;
 	}
 
 	return 0;
